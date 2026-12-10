@@ -564,3 +564,172 @@ body:has(.project-gallery[open]) {
     transform: rotateY(-35deg);
   }
 }
+
+/* ========================================
+   EXPLORE — PREMIUM FLOATING EXPERIENCE
+======================================== */
+
+.explore-title {
+  font-size: clamp(80px, 14vw, 210px);
+}
+
+.explore-heading {
+  margin-top: 20px;
+}
+
+.explore-portals {
+  margin: 45px auto 25px;
+  align-items: start;
+}
+
+.portal-architecture {
+  height: clamp(180px, 18vw, 280px);
+  animation: portalFloat 5s ease-in-out infinite;
+  animation-delay: calc(var(--door-index) * -0.65s);
+  transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.project-portal:nth-child(even) .portal-architecture {
+  transform: none;
+}
+
+.project-portal:hover,
+.project-portal:focus-visible {
+  z-index: 10;
+}
+
+.project-portal:hover .portal-architecture,
+.project-portal:focus-visible .portal-architecture {
+  animation-play-state: paused;
+  scale: 1.08;
+}
+
+.portal-index {
+  margin-bottom: 25px;
+}
+
+.portal-shadow {
+  bottom: -25px;
+  height: 20px;
+  background: #544a3930;
+  filter: blur(12px);
+  animation: portalShadow 5s ease-in-out infinite;
+  animation-delay: calc(var(--door-index) * -0.65s);
+}
+
+.portal-caption {
+  margin-top: 30px;
+  min-height: 65px;
+}
+
+.portal-door {
+  transform: rotateY(-18deg);
+  transition: transform 1.2s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-portal:hover .portal-door,
+.project-portal:focus-visible .portal-door {
+  transform: rotateY(-110deg);
+}
+
+@keyframes portalFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes portalShadow {
+  0%, 100% {
+    opacity: 0.65;
+    scale: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+    scale: 0.85;
+  }
+}
+
+@media (max-width: 1100px) {
+  .portal-architecture {
+    height: 260px;
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-title {
+    font-size: clamp(70px, 21vw, 150px);
+  }
+
+  .portal-architecture {
+    height: 200px;
+  }
+
+  .explore-portals {
+    gap: 35px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-architecture,
+  .portal-shadow {
+    animation: none;
+  }
+
+  .portal-door,
+  .portal-architecture {
+    transition: none;
+  }
+}
+
+/* Alternate floating doorway arrangement */
+
+.project-portal:nth-child(odd) {
+  --portal-offset: 0px;
+}
+
+.project-portal:nth-child(even) {
+  --portal-offset: -30px;
+}
+
+@keyframes portalFloat {
+  0%, 100% {
+    transform: translateY(var(--portal-offset, 0px));
+  }
+
+  50% {
+    transform: translateY(
+      calc(var(--portal-offset, 0px) - 14px)
+    );
+  }
+}
+
+.explore-portals {
+  margin-top: 75px;
+}
+
+.project-portal:nth-child(even) .portal-index {
+  transform: translateY(-30px);
+}
+
+@media (max-width: 600px) {
+  .project-portal:nth-child(even) {
+    --portal-offset: -15px;
+  }
+
+  .project-portal:nth-child(even) .portal-index {
+    transform: translateY(-15px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-portal .portal-architecture {
+    transform: translateY(var(--portal-offset, 0px));
+  }
+}
