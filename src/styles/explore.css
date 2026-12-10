@@ -1,0 +1,566 @@
+
+/* ========================================
+   EXPLORE — THE EXPERIENCE
+======================================== */
+
+.explore-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: 110px var(--page-padding) 40px;
+  background: #f4f3ef;
+  color: #222;
+}
+
+.explore-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(#bcb6aa15 1px, transparent 1px),
+    linear-gradient(90deg, #bcb6aa15 1px, transparent 1px);
+
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse, black, transparent 85%);
+}
+
+.explore-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.explore-heading {
+  position: relative;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.explore-title {
+  font-size: clamp(90px, 18vw, 260px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.09em;
+}
+
+.explore-subtitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 25px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+/* ========================================
+   ARCHITECTURAL DOORWAYS
+======================================== */
+
+.explore-portals {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(12px, 2vw, 35px);
+  margin: 65px auto 50px;
+  max-width: 1500px;
+}
+
+.project-portal {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.portal-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+}
+
+.portal-architecture {
+  position: relative;
+  height: clamp(190px, 22vw, 330px);
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--transition);
+}
+
+.project-portal:nth-child(even) .portal-architecture {
+  transform: translateY(-25px);
+}
+
+.project-portal:hover .portal-architecture,
+.project-portal:focus-visible .portal-architecture {
+  transform: translateY(-15px);
+}
+
+.project-portal:nth-child(even):hover .portal-architecture {
+  transform: translateY(-40px);
+}
+
+.portal-shadow {
+  position: absolute;
+  left: 10%;
+  right: -10%;
+  bottom: -10px;
+  height: 30px;
+  background: #544a3925;
+  filter: blur(13px);
+  transform: skewX(-35deg);
+}
+
+.portal-frame {
+  position: absolute;
+  inset: 0 8px 12px;
+  border: 9px solid var(--door-color);
+  border-bottom: 0;
+  background: #938778;
+  perspective: 900px;
+  box-shadow:
+    8px 6px 0 #b6ac9b,
+    12px 15px 20px #51473720;
+}
+
+.portal-interior {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #c5b8a5;
+}
+
+.portal-interior img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+
+.project-portal:hover .portal-interior img {
+  transform: scale(1.08);
+}
+
+.portal-door {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background: linear-gradient(
+    115deg,
+    var(--door-color),
+    #c9beac
+  );
+
+  border: 1px solid #8f8371;
+  transform-origin: left center;
+  transform: rotateY(-12deg);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+  box-shadow: 5px 4px 10px #332a2525;
+}
+
+.project-portal:hover .portal-door,
+.project-portal:focus-visible .portal-door {
+  transform: rotateY(-105deg);
+}
+
+.door-panel {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid #776a5845;
+}
+
+.door-handle {
+  position: absolute;
+  right: 12%;
+  top: 48%;
+  width: 3px;
+  height: 20px;
+  background: #49443b;
+  box-shadow: 2px 2px 3px #0003;
+}
+
+.portal-platform {
+  position: absolute;
+  bottom: 0;
+  left: -3%;
+  width: 106%;
+  height: 12px;
+  background: #c8c0b3;
+  transform: skewX(-20deg);
+  border-bottom: 3px solid #a79b89;
+}
+
+/* ========================================
+   CONCEPTUAL INTERIOR PLACEHOLDERS
+======================================== */
+
+.portal-placeholder {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #d9cfc0;
+}
+
+.interior-wall {
+  position: absolute;
+  inset: 12% 15% 25%;
+  background: #b7aa96;
+}
+
+.interior-ceiling {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 25%;
+  background: #e5ded1;
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+}
+
+.interior-floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 32%;
+  background: #b6a58c;
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+}
+
+.interior-window {
+  position: absolute;
+  left: 20%;
+  top: 25%;
+  width: 35%;
+  height: 38%;
+  border: 3px solid #716d62;
+  background: #c5d0cb;
+}
+
+.interior-console {
+  position: absolute;
+  right: 12%;
+  bottom: 25%;
+  width: 50%;
+  height: 15%;
+  background: #8d765e;
+  box-shadow: 4px 6px 0 #786650;
+}
+
+.portal-placeholder > span {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  font-size: 12px;
+  color: #f4f3ef;
+}
+
+/* ========================================
+   PROJECT LABELS
+======================================== */
+
+.portal-caption {
+  margin-top: 25px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.portal-name {
+  font-size: clamp(12px, 1.2vw, 17px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.portal-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  color: #77736b;
+}
+
+.explore-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 25px;
+  border-top: 1px solid #d0cbc2;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+}
+
+.explore-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ========================================
+   IMMERSIVE PROJECT GALLERY
+======================================== */
+
+.project-gallery {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 30px var(--page-padding);
+  background: #222;
+  color: #f4f3ef;
+  overflow-y: auto;
+}
+
+.project-gallery[open] {
+  animation: galleryReveal 0.8s
+    cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.project-gallery::backdrop {
+  background: #222;
+}
+
+body:has(.project-gallery[open]) {
+  overflow: hidden;
+}
+
+@keyframes galleryReveal {
+  from {
+    clip-path: inset(0 50% 0 50%);
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+
+.gallery-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.gallery-close {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid #777;
+  border-radius: 50%;
+  color: #f4f3ef;
+}
+
+.gallery-content {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 60px;
+  min-height: 75svh;
+  padding: 50px 0;
+}
+
+.gallery-index {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #b8ad9b;
+}
+
+.gallery-information h2 {
+  margin: 25px 0;
+  font-size: clamp(42px, 6vw, 95px);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.gallery-information p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #c9c1b3;
+  margin-top: 15px;
+}
+
+.gallery-visual {
+  position: relative;
+  min-height: 400px;
+  aspect-ratio: 4 / 3;
+  background: #302e2a;
+  overflow: hidden;
+}
+
+.gallery-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gallery-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gallery-outline {
+  position: absolute;
+  width: 45%;
+  height: 80%;
+  border: 1px solid #8f8371;
+  transform: skewY(-8deg);
+}
+
+.gallery-large-number {
+  font-size: clamp(80px, 15vw, 200px);
+  font-weight: 300;
+  letter-spacing: -0.08em;
+  color: #c9c1b3;
+}
+
+.gallery-placeholder > span:last-child {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+
+.gallery-image-controls {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #222;
+  padding: 12px 18px;
+}
+
+.gallery-image-controls button,
+.gallery-bottom button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: #f4f3ef;
+}
+
+.gallery-bottom {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #555;
+  padding-top: 25px;
+}
+
+.gallery-bottom button {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+  .explore-portals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+  }
+
+  .portal-architecture {
+    height: 290px;
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-section {
+    padding-top: 90px;
+  }
+
+  .explore-meta,
+  .explore-subtitle {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+
+  .explore-title {
+    font-size: clamp(70px, 21vw, 150px);
+  }
+
+  .explore-portals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 20px;
+    margin-top: 45px;
+  }
+
+  .portal-architecture {
+    height: 220px;
+  }
+
+  .portal-frame {
+    border-width: 7px;
+    border-bottom: 0;
+  }
+
+  .portal-caption {
+    min-height: 75px;
+  }
+
+  .portal-name {
+    font-size: 13px;
+  }
+
+  .explore-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 7px;
+  }
+
+  .gallery-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    min-height: auto;
+  }
+
+  .gallery-visual {
+    min-height: 260px;
+  }
+
+  .gallery-information h2 {
+    font-size: 45px;
+  }
+
+  .gallery-bottom button {
+    font-size: 7px;
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (hover: none) {
+  .portal-door {
+    transform: rotateY(-35deg);
+  }
+}

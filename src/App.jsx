@@ -3,6 +3,8 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Imagine from './sections/Imagine'
+import Explore from './sections/Explore'
 
 import Preloader from './components/Preloader'
 import Header from './components/Header'
@@ -39,11 +41,9 @@ export default function App() {
   }, [])
 
   const sections = [
-    { id: 'imagine', title: 'Imagine.', label: '01 / The Creation' },
-    { id: 'explore', title: 'Explore.', label: '02 / The Experience' },
-    { id: 'feel', title: 'Feel.', label: '03 / The Details' },
-    { id: 'create', title: 'Create.', label: '04 / The Invitation' },
-  ]
+  { id: 'feel', title: 'Feel.', label: '03 / The Details' },
+  { id: 'create', title: 'Create.', label: '04 / The Invitation' },
+]
 
   return (
     <>
@@ -51,6 +51,8 @@ export default function App() {
       <Header />
 
       <main>
+        <Imagine />
+        <Explore />
         {sections.map((item) => (
           <section
             key={item.id}

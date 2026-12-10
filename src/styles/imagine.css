@@ -1,0 +1,225 @@
+
+.imagine-section {
+  position: relative;
+  min-height: 100svh;
+  background: #f4f3ef;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.imagine-meta {
+  position: absolute;
+  top: 110px;
+  left: var(--page-padding);
+  right: var(--page-padding);
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  z-index: 4;
+}
+
+.imagine-title-wrapper {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.imagine-title {
+  font-size: clamp(100px, 20vw, 300px);
+  line-height: 0.9;
+  letter-spacing: -0.09em;
+  font-weight: 500;
+  color: #222;
+}
+
+.imagine-model {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 1100px);
+  height: 76%;
+  z-index: 2;
+}
+
+.imagine-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(#bcb6aa18 1px, transparent 1px),
+    linear-gradient(90deg, #bcb6aa18 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(
+    ellipse at center,
+    black,
+    transparent 75%
+  );
+}
+
+.imagine-left,
+.imagine-right {
+  position: absolute;
+  bottom: 55px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.imagine-left {
+  left: var(--page-padding);
+}
+
+.imagine-right {
+  right: var(--page-padding);
+  text-align: right;
+}
+
+.imagine-scroll {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  z-index: 4;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: #b9b2a5;
+  transform-origin: top;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% {
+    transform: scaleY(0.5);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .imagine-meta {
+    top: 90px;
+    font-size: 7px;
+    letter-spacing: 0.1em;
+  }
+
+  .imagine-title-wrapper {
+    top: 23%;
+  }
+
+  .imagine-title {
+    font-size: clamp(70px, 21vw, 160px);
+  }
+
+  .imagine-model {
+    top: 23%;
+    height: 57%;
+    width: 100%;
+  }
+
+  .imagine-left,
+  .imagine-right {
+    bottom: 90px;
+    font-size: 7px;
+    letter-spacing: 0.07em;
+  }
+
+  .imagine-scroll {
+    font-size: 7px;
+  }
+}
+/* Hero composition correction */
+
+.imagine-section {
+  height: 100svh;
+  min-height: 650px;
+}
+
+.imagine-meta {
+  top: 100px;
+}
+
+.imagine-title-wrapper {
+  top: 15%;
+}
+
+.imagine-title {
+  font-size: clamp(100px, 18vw, 260px);
+}
+
+.imagine-model {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: min(90%, 1250px);
+  height: 77%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.imagine-model > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.imagine-model canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.imagine-left,
+.imagine-right {
+  bottom: 45px;
+}
+
+@media (max-width: 768px) {
+  .imagine-section {
+    min-height: 580px;
+  }
+
+  .imagine-meta {
+    top: 85px;
+  }
+
+  .imagine-title-wrapper {
+    top: 20%;
+  }
+
+  .imagine-title {
+    font-size: clamp(70px, 21vw, 150px);
+  }
+
+  .imagine-model {
+    top: 22%;
+    width: 100%;
+    height: 63%;
+  }
+
+  .imagine-left,
+  .imagine-right {
+    bottom: 75px;
+  }
+}
