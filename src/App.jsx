@@ -5,7 +5,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Imagine from './sections/Imagine'
 import Explore from './sections/Explore'
-
+import Feel from './sections/Feel'
 import Preloader from './components/Preloader'
 import Header from './components/Header'
 
@@ -41,8 +41,11 @@ export default function App() {
   }, [])
 
   const sections = [
-  { id: 'feel', title: 'Feel.', label: '03 / The Details' },
-  { id: 'create', title: 'Create.', label: '04 / The Invitation' },
+  {
+    id: 'create',
+    title: 'Create.',
+    label: '04 / The Invitation',
+  },
 ]
 
   return (
@@ -53,6 +56,7 @@ export default function App() {
       <main>
         <Imagine />
         <Explore />
+        <Feel />
         {sections.map((item) => (
           <section
             key={item.id}
