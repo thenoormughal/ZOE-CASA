@@ -4,6 +4,9 @@ import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
+import Preloader from './components/Preloader'
+import Header from './components/Header'
+
 gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
@@ -18,6 +21,7 @@ export default function App() {
       duration: 1.2,
       smoothWheel: true,
       wheelMultiplier: 0.85,
+      anchors: true,
     })
 
     lenis.on('scroll', ScrollTrigger.update)
@@ -34,30 +38,46 @@ export default function App() {
     }
   }, [])
 
+  const sections = [
+    { id: 'imagine', title: 'Imagine.', label: '01 / The Creation' },
+    { id: 'explore', title: 'Explore.', label: '02 / The Experience' },
+    { id: 'feel', title: 'Feel.', label: '03 / The Details' },
+    { id: 'create', title: 'Create.', label: '04 / The Invitation' },
+  ]
+
   return (
-    <main>
-      <section
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexDirection: 'column',
-          gap: '24px',
-          textAlign: 'center',
-        }}
-      >
-        <span className="section-label">
-          Independent Interior Design Studio
-        </span>
+    <>
+      <Preloader />
+      <Header />
 
-        <h1 className="editorial-title">
-          zoe casa.
-        </h1>
+      <main>
+        {sections.map((item) => (
+          <section
+            key={item.id}
+            id={item.id}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexDirection: 'column',
+              gap: '24px',
+              textAlign: 'center',
+            }}
+          >
+            <span className="section-label">
+              {item.label}
+            </span>
 
-        <span className="section-label">
-          Spaces with a Soul.
-        </span>
-      </section>
-    </main>
+            <h1 className="editorial-title">
+              {item.title}
+            </h1>
+
+            <span className="section-label">
+              Spaces with a Soul.
+            </span>
+          </section>
+        ))}
+      </main>
+    </>
   )
 }
