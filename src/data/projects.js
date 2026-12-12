@@ -1,45 +1,8 @@
-
 export const projects = [
-  {
-    id: '01',
-    title: 'AA Residencia Office',
-    slug: 'aa-residencia-office',
-    images: [],
-    description: '',
-  },
-  {
-    id: '02',
-    title: 'FuNation with ESAC Chinese Architect',
-    slug: 'funation-esac',
-    images: [],
-    description: '',
-  },
-  {
-    id: '03',
-    title: 'Emaar Apartment',
-    slug: 'emaar-apartment',
-    images: [],
-    description: '',
-  },
-  {
-    id: '04',
-    title: 'HMR Apartment',
-    slug: 'hmr-apartment',
-    images: [],
-    description: '',
-  },
-  {
-    id: '05',
-    title: 'Hussayn Residence',
-    slug: 'hussayn-residence',
-    images: [],
-    description: '',
-  },
-  {
-    id: '06',
-    title: 'Office Mussa Market',
-    slug: 'office-mussa-market',
-    images: [],
-    description: '',
-  },
-]
+ ['01','AA Residencia Office','aa-residencia-office'],
+ ['02','FuNation with ESAC Chinese Architect','funation-esac'],
+ ['03','Emaar Apartment','emaar-apartment'],
+ ['04','HMR Apartment','hmr-apartment'],
+ ['05','Hussayn Residence','hussayn-residence'],
+ ['06','Office Mussa Market','office-mussa-market'],
+].map(([id,title,slug])=>({id,title,slug,images:[],description:'',location:'',scope:'',area:'',year:'',materials:[],beforeAfter:null,bts:[]}))
