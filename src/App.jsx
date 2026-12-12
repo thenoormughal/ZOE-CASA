@@ -10,6 +10,7 @@ import Create from './sections/Create'
 import Preloader from './components/Preloader'
 import Header from './components/Header'
 import ProjectPage from './pages/ProjectPage'
+import Footer from './components/Footer'
 gsap.registerPlugin(ScrollTrigger)
 function Home() {
  const { hash } = useLocation()
@@ -25,6 +26,6 @@ function Home() {
   const frame = requestAnimationFrame(() => {if(hash) document.getElementById(hash.slice(1))?.scrollIntoView();else window.scrollTo(0,0);ScrollTrigger.refresh()})
   return () => cancelAnimationFrame(frame)
  },[hash])
- return <><Preloader/><Header/><main><Imagine/><Explore/><Feel/><Create/></main></>
+ return <><Preloader/><Header/><main><Imagine/><Explore/><Feel/><Create/></main> <Footer /> </>
 }
 export default function App(){return <BrowserRouter><Routes><Route path="/" element={<Home/>}/><Route path="/projects/:slug" element={<ProjectPage/>}/><Route path="/projects/funation" element={<Navigate to="/projects/funation-esac" replace/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></BrowserRouter>}

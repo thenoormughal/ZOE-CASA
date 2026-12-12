@@ -1,0 +1,307 @@
+/* =====================================
+   ZOE CASA — ARCHITECTURAL FOOTER
+===================================== */
+
+.zoe-footer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #22211f;
+  color: #f4f3ef;
+  padding: 40px 5% 24px;
+}
+
+.zoe-footer * {
+  box-sizing: border-box;
+}
+
+.zf-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.zf-top span,
+.zf-bottom span,
+.zf-column h3 {
+  color: #b8afa0;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+}
+
+/* Architectural blueprint */
+
+.zf-blueprint {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  margin: 30px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.zf-blueprint svg {
+  width: 100%;
+  max-width: 900px;
+  height: 100%;
+  overflow: visible;
+}
+
+.zf-grid {
+  stroke: #aa9579;
+  stroke-width: 0.5;
+  opacity: 0.15;
+}
+
+.zf-structure path,
+.zf-furniture path {
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: zf-draw 12s ease-in-out infinite;
+}
+
+.zf-structure path {
+  stroke: #aa9579;
+}
+
+.zf-furniture path {
+  stroke: #d8c9b4;
+  animation-delay: 0.6s;
+}
+
+.zf-guides {
+  stroke: #aa9579;
+  stroke-width: 0.6;
+  stroke-dasharray: 4 5;
+  opacity: 0.35;
+}
+
+.zf-annotations {
+  fill: #aa9579;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+@keyframes zf-draw {
+  0% {
+    stroke-dashoffset: 1500;
+    opacity: 0;
+  }
+
+  40%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* Brand identity */
+
+.zf-brand {
+  text-align: center;
+  padding: 10px 0 55px;
+}
+
+.zf-wordmark {
+  font-size: clamp(80px, 19vw, 280px);
+  font-weight: 600;
+  letter-spacing: -0.095em;
+  line-height: 0.95;
+  color: #f4f3ef;
+}
+
+.zf-brand p {
+  margin-top: 30px;
+  color: #c9c1b3;
+  font-size: 12px;
+  letter-spacing: 0.4em;
+}
+
+/* Footer navigation */
+
+.zf-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding: 45px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.zf-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.zf-column h3 {
+  margin: 0 0 10px;
+}
+
+.zf-column a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #f4f3ef;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.zf-column a:hover {
+  color: #bca383;
+  transform: translateX(5px);
+}
+
+.zf-column a svg {
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: transform 0.3s ease;
+}
+
+.zf-column a:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.zf-column address {
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #f4f3ef;
+}
+
+/* Bottom bar */
+
+.zf-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 24px;
+}
+
+.zf-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f4f3ef;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.zf-back-top:hover {
+  color: #bca383;
+}
+
+.zoe-footer a:focus-visible {
+  outline: 1px solid #c9c1b3;
+  outline-offset: 6px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .zf-blueprint {
+    height: 280px;
+  }
+
+  .zf-links {
+    gap: 25px;
+  }
+
+  .zf-wordmark {
+    font-size: clamp(75px, 18vw, 180px);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .zoe-footer {
+    padding: 28px 6% 20px;
+  }
+
+  .zf-top span {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .zf-blueprint {
+    height: 210px;
+    margin-top: 15px;
+  }
+
+  .zf-wordmark {
+    font-size: clamp(55px, 18vw, 110px);
+  }
+
+  .zf-brand {
+    padding-bottom: 35px;
+  }
+
+  .zf-brand p {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    margin-top: 20px;
+  }
+
+  .zf-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+    padding: 30px 0;
+  }
+
+  .zf-column:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .zf-column a,
+  .zf-column address {
+    font-size: 13px;
+  }
+
+  .zf-bottom {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .zf-bottom span,
+  .zf-back-top {
+    font-size: 8px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .zf-structure path,
+  .zf-furniture path {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .zf-column a,
+  .zf-column a svg {
+    transition: none;
+  }
+}
