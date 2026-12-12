@@ -8,6 +8,7 @@ import Explore from './sections/Explore'
 import Feel from './sections/Feel'
 import Preloader from './components/Preloader'
 import Header from './components/Header'
+import Create from './sections/Create'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -40,13 +41,6 @@ export default function App() {
     }
   }, [])
 
-  const sections = [
-  {
-    id: 'create',
-    title: 'Create.',
-    label: '04 / The Invitation',
-  },
-]
 
   return (
     <>
@@ -57,32 +51,7 @@ export default function App() {
         <Imagine />
         <Explore />
         <Feel />
-        {sections.map((item) => (
-          <section
-            key={item.id}
-            id={item.id}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexDirection: 'column',
-              gap: '24px',
-              textAlign: 'center',
-            }}
-          >
-            <span className="section-label">
-              {item.label}
-            </span>
-
-            <h1 className="editorial-title">
-              {item.title}
-            </h1>
-
-            <span className="section-label">
-              Spaces with a Soul.
-            </span>
-          </section>
-        ))}
+        <Create />
       </main>
     </>
   )

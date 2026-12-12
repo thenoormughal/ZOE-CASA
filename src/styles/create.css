@@ -1,0 +1,16 @@
+.create-section{background:#f4f3ef;color:#222;padding:105px var(--page-padding,5%) 65px;min-height:100svh;overflow:hidden}
+.create-meta{display:flex;justify-content:space-between;gap:15px;font-size:10px;letter-spacing:1.5px}
+.create-title{font-size:clamp(90px,19vw,250px);font-weight:500;letter-spacing:-.09em;line-height:.95;text-align:center;margin:25px 0 12px}
+.create-tag{text-align:center;font-size:11px;letter-spacing:2px;margin:0}
+.create-stage{position:relative;height:clamp(380px,52vw,620px);display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#e5dfd3 0%,transparent 65%)}
+.create-model{width:min(85%,800px);height:100%}
+.create-side{position:absolute;top:45%;font-size:11px;line-height:1.8;letter-spacing:1.4px;color:#75634e;pointer-events:none}
+.create-left{left:0}.create-right{right:0;text-align:right}
+.create-message{text-align:center;max-width:520px;margin:0 auto}.create-message>span{font-size:10px;letter-spacing:2px;color:#75634e}.create-message h3{font-size:clamp(30px,4vw,52px);font-weight:400;letter-spacing:-.045em;line-height:1.1;margin:12px 0}.create-message p{font-size:15px;line-height:1.7;color:#655e54;margin:0 auto 25px;max-width:420px}
+.create-cta{display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:17px 25px;background:#222;color:#f4f3ef;text-decoration:none;font-size:12px;letter-spacing:1px;transition:background .25s}.create-cta:hover{background:#75634e}.create-links{display:flex;justify-content:center;gap:24px;margin-top:20px}.create-links a{display:inline-flex;align-items:center;gap:5px;color:#222;font-size:12px;text-decoration:none;border-bottom:1px solid #b3a38d;padding-bottom:5px}.create-section a:focus-visible{outline:2px solid #967d60;outline-offset:5px}
+@media(max-width:600px){.create-section{padding-top:85px}.create-title{font-size:clamp(85px,24vw,145px)}.create-meta,.create-tag{font-size:9px}.create-stage{height:390px}.create-model{width:100%}.create-side{top:auto;bottom:8px;font-size:8px}.create-message{margin-top:22px}.create-message p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.create-section *{transition:none!important}}
+
+.create-model{width:min(100%,900px)}
+.create-stage{height:clamp(420px,55vw,680px)}
+@media(max-width:600px){.create-stage{height:420px}.create-model{width:100%}}
