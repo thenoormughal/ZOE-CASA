@@ -15,7 +15,8 @@ const doorColors = [
 ]
 
 const projectCovers = {
-  'hmr-apartment': `${import.meta.env.BASE_URL}assets/projects/hmr-apartment/cover.png`
+  'hmr-apartment': `${import.meta.env.BASE_URL}assets/projects/hmr-apartment/cover.png`,
+  'emaar-apartment': `${import.meta.env.BASE_URL}assets/projects/emaar-apartment/cover.png`
 }
 
 function ArchitecturalDoor({ project, index, onSelect }) {
