@@ -19,6 +19,7 @@ import Preloader from './components/Preloader'
 import Header from './components/Header'
 import ProjectPage from './pages/ProjectPage'
 import Footer from './components/Footer'
+import Services from './sections/Services';
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -76,6 +77,7 @@ function Home() {
 
       <main>
         <Imagine />
+        <Services />
         <Explore />
         <Feel />
         <Create />
