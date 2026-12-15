@@ -4,14 +4,14 @@ import { OrthographicCamera, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
 
 const C = {
-  concrete: '#aaa9a2',
-  brick: '#b66c45',
-  plaster: '#eee7da',
-  wood: '#92603c',
-  dark: '#303638',
-  grass: '#638b43',
-  glass: '#91b9c8',
-  soil: '#927454',
+  concrete: '#c4c4c4',
+  brick: '#b5b5b5',
+  plaster: '#eeeeee',
+  wood: '#a6a6a6',
+  dark: '#353535',
+  grass: '#74816a',
+  glass: '#b2b2b2',
+  soil: '#d4d3cf',
 }
 
 // BASIC 3D GEOMETRY
@@ -33,6 +33,7 @@ function Box({
     >
       <boxGeometry args={size} />
       <meshStandardMaterial
+        
         color={color}
         roughness={roughness}
         metalness={metalness}
@@ -64,7 +65,7 @@ function Site() {
       <Box
         position={[0, -0.65, 0]}
         size={[15, 0.8, 12]}
-        color="#75614c"
+        color="#deddd8"
       />
 
       <Box
@@ -78,7 +79,7 @@ function Site() {
           key={i}
           position={[-7 + i * 0.8, -0.13, 5.7]}
           size={[0.7, 0.1, 0.3]}
-          color="#bdb3a3"
+          color="#b4b4b4"
         />
       ))}
     </group>
@@ -101,7 +102,7 @@ function Foundation() {
           key={x}
           position={[x, 0.25, 0]}
           size={[0.4, 0.4, 8]}
-          color="#c0bfb7"
+          color="#bfbfbf"
         />
       ))}
 
@@ -110,7 +111,7 @@ function Foundation() {
           key={z}
           position={[0, 0.25, z]}
           size={[10, 0.4, 0.4]}
-          color="#c0bfb7"
+          color="#bfbfbf"
         />
       ))}
 
@@ -121,7 +122,7 @@ function Foundation() {
           radius={0.018}
           height={7.7}
           rotation={[Math.PI / 2, 0, 0]}
-          color="#555956"
+          color="#585858"
         />
       ))}
     </group>
@@ -149,7 +150,7 @@ function Structure() {
                   position={[x + a, 3.85, z + b]}
                   radius={0.025}
                   height={0.8}
-                  color="#51534e"
+                  color="#525252"
                 />
               ))
             )}
@@ -166,138 +167,9 @@ function Structure() {
   )
 }
 
-// INDIVIDUAL INSTANCED BRICKS
-
-function BrickWall({ position, width, rotation = 0 }) {
-  const bricks = useRef()
-
-  const data = useMemo(() => {
-    const result = []
-
-    for (let row = 0; row < 14; row++) {
-      for (let col = 0; col < Math.floor(width / 0.4); col++) {
-        const x =
-          -width / 2 + 0.2 + col * 0.4 + (row % 2) * 0.12
-
-        if (x + 0.19 > width / 2) continue
-
-        result.push({
-          x,
-          y: row * 0.21 + 0.105,
-          color: new THREE.Color().setHSL(
-            0.055 + ((row + col) % 5) * 0.008,
-            0.42,
-            0.39 + ((row * 3 + col) % 7) * 0.025
-          ),
-        })
-      }
-    }
-
-    return result
-  }, [width])
-
-  useLayoutEffect(() => {
-    const dummy = new THREE.Object3D()
-
-    data.forEach((brick, i) => {
-      dummy.position.set(brick.x, brick.y, 0)
-      dummy.updateMatrix()
-
-      bricks.current.setMatrixAt(i, dummy.matrix)
-      bricks.current.setColorAt(i, brick.color)
-    })
-
-    bricks.current.instanceMatrix.needsUpdate = true
-    bricks.current.instanceColor.needsUpdate = true
-  }, [data])
-
-  return (
-    <group position={position} rotation={[0, rotation, 0]}>
-      <instancedMesh
-        ref={bricks}
-        args={[null, null, data.length]}
-        castShadow
-        receiveShadow
-      >
-        <boxGeometry args={[0.385, 0.195, 0.23]} />
-        <meshStandardMaterial roughness={0.95} />
-      </instancedMesh>
-    </group>
-  )
-}
-
-function Brickwork() {
-  return (
-    <group>
-      <BrickWall position={[0, 0.2, -3.8]} width={9.6} />
-
-      <BrickWall
-        position={[-4.8, 0.2, 0]}
-        width={7.6}
-        rotation={Math.PI / 2}
-      />
-
-      <BrickWall
-        position={[4.8, 0.2, -1.8]}
-        width={3.8}
-        rotation={Math.PI / 2}
-      />
-
-      <BrickWall position={[-3.2, 0.2, 3.8]} width={3} />
-
-      <BrickWall
-        position={[0, 0.2, -1.9]}
-        width={3.5}
-        rotation={Math.PI / 2}
-      />
-    </group>
-  )
-}
-
-// SCAFFOLDING
-
-function Scaffolding() {
-  return (
-    <group position={[5.5, 0, 0]}>
-      {[-0.4, 0.4].map((x) =>
-        [-3, -1, 1, 3].map((z) => (
-          <Cylinder
-            key={`${x}-${z}`}
-            position={[x, 1.9, z]}
-            height={3.8}
-            radius={0.035}
-            color="#d7a632"
-          />
-        ))
-      )}
-
-      {[1.2, 2.5, 3.7].map((y) => (
-        <group key={y}>
-          <Box
-            position={[0, y, 0]}
-            size={[0.85, 0.07, 6.2]}
-            color="#a98458"
-          />
-
-          {[-0.4, 0.4].map((x) => (
-            <Cylinder
-              key={x}
-              position={[x, y + 0.4, 0]}
-              height={6}
-              radius={0.035}
-              rotation={[Math.PI / 2, 0, 0]}
-              color="#d7a632"
-            />
-          ))}
-        </group>
-      ))}
-    </group>
-  )
-}
-
 // DETAILED FURNITURE
 
-function Sofa({ position, color = '#557966' }) {
+function Sofa({ position, color = '#707070' }) {
   return (
     <group position={position}>
       <RoundedBox
@@ -349,7 +221,7 @@ function Sofa({ position, color = '#557966' }) {
           position={[x, 0.96, -0.15]}
           rotation={[0, 0, x * 0.2]}
         >
-          <meshStandardMaterial color="#d5a353" />
+          <meshStandardMaterial color="#a8a8a8" />
         </RoundedBox>
       ))}
     </group>
@@ -370,7 +242,7 @@ function Bed({ position }) {
         radius={0.08}
         position={[0, 0.55, 0]}
       >
-        <meshStandardMaterial color="#f1e8da" />
+        <meshStandardMaterial color="#e9e9e9" />
       </RoundedBox>
 
       <RoundedBox
@@ -378,7 +250,7 @@ function Bed({ position }) {
         radius={0.08}
         position={[0, 0.65, -1.1]}
       >
-        <meshStandardMaterial color="#b7a18b" />
+        <meshStandardMaterial color="#a4a4a4" />
       </RoundedBox>
 
       {[-0.43, 0.43].map((x) => (
@@ -388,7 +260,7 @@ function Bed({ position }) {
           radius={0.08}
           position={[x, 0.76, -0.72]}
         >
-          <meshStandardMaterial color="#fff8e9" />
+          <meshStandardMaterial color="#f8f8f8" />
         </RoundedBox>
       ))}
 
@@ -397,7 +269,7 @@ function Bed({ position }) {
         radius={0.05}
         position={[0, 0.74, 0.42]}
       >
-        <meshStandardMaterial color="#8d6953" />
+        <meshStandardMaterial color="#6f6f6f" />
       </RoundedBox>
     </group>
   )
@@ -409,7 +281,7 @@ function Interiors() {
       <Box
         position={[0, 0.25, 0]}
         size={[9.5, 0.08, 7.5]}
-        color="#e2d4bb"
+        color="#d5d5d5"
       />
 
       <Sofa position={[-2.7, 0.3, 1.5]} />
@@ -418,7 +290,7 @@ function Interiors() {
         position={[-2.7, 0.65, 2.8]}
         radius={0.65}
         height={0.12}
-        color="#f4ebda"
+        color="#ececec"
       />
 
       <Cylinder
@@ -445,7 +317,7 @@ function Interiors() {
           <Box
             position={[1.1 + i * 0.65, 1.2, 1.2]}
             size={[0.65, 0.08, 0.76]}
-            color="#f0eae0"
+            color="#ebebeb"
           />
         </group>
       ))}
@@ -455,13 +327,13 @@ function Interiors() {
       <Box
         position={[2.6, 0.75, 2.8]}
         size={[2.4, 0.9, 0.85]}
-        color="#58695b"
+        color="#deddd8"
       />
 
       <Box
         position={[2.6, 1.23, 2.8]}
         size={[2.6, 0.1, 1]}
-        color="#f2ede2"
+        color="#ededed"
       />
 
       {/* Staircase */}
@@ -544,7 +416,7 @@ function Villa() {
           key={i}
           position={[-4.7 + i * 0.18, 1.85, 3.9]}
           size={[0.12, 3.3, 0.18]}
-          color={i % 2 ? '#865936' : '#a3754e'}
+          color={i % 2 ? '#606060' : '#7c7c7c'}
         />
       ))}
 
@@ -557,7 +429,7 @@ function Villa() {
       />
 
       <group position={[-0.8, 3.75, -0.8]}>
-        <Sofa position={[-2, 0, 0.5]} color="#c1a28c" />
+        <Sofa position={[-2, 0, 0.5]} color="#a7a7a7" />
         <Bed position={[2, 0, -1]} />
       </group>
 
@@ -600,7 +472,7 @@ function Villa() {
       <Box
         position={[-0.8, 6.65, -0.6]}
         size={[9.2, 0.3, 6.5]}
-        color="#f2eee6"
+        color="#eeeeee"
       />
 
       {/* Balcony */}
@@ -608,7 +480,7 @@ function Villa() {
       <Box
         position={[-0.8, 3.7, 3]}
         size={[8.6, 0.15, 1.5]}
-        color="#c4b9a8"
+        color="#bababa"
       />
 
       <Glass
@@ -626,15 +498,15 @@ function Villa() {
 
       <pointLight
         position={[1.5, 2.8, 1]}
-        color="#ffd6a0"
-        intensity={16}
+        color="#ffffff"
+        intensity={5}
         distance={7}
       />
 
       <pointLight
         position={[-1, 5.8, 0]}
-        color="#ffd4a0"
-        intensity={12}
+        color="#ffffff"
+        intensity={4}
         distance={6}
       />
     </group>
@@ -702,13 +574,13 @@ function Landscape() {
       <Box
         position={[3.7, 0, 4.8]}
         size={[5, 0.22, 2]}
-        color="#ded6c6"
+        color="#d7d7d7"
       />
 
       <mesh position={[3.7, 0.13, 4.8]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[4.65, 1.65]} />
         <meshPhysicalMaterial
-          color="#299ab6"
+          color="#848484"
           roughness={0.13}
           metalness={0.25}
           clearcoat={1}
@@ -720,68 +592,122 @@ function Landscape() {
           key={i}
           position={[-4.8 + i * 0.65, 0.02, 4.8]}
           size={[0.48, 0.1, 1.1]}
-          color="#ded6c6"
+          color="#d7d7d7"
         />
       ))}
     </group>
   )
 }
 
-// CONSTRUCTION TIMELINE
+function DraftGuides({ guideRef }) {
+  const geometry = useMemo(() => {
+    const points = []
+    const line = (a,b) => points.push(...a,...b)
+    for (const x of [-5,0,5]) line([x,-0.12,-6.8],[x,-0.12,6.8])
+    for (const z of [-4,0,4]) line([-8,-0.12,z],[8,-0.12,z])
+    for (const x of [-5,5]) for (const z of [-4,4]) {
+      line([x,-0.12,z],[x,7.2,z])
+      line([x-0.22,7.2,z],[x+0.22,7.2,z])
+    }
+    return new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(points,3))
+  }, [])
+  return <lineSegments ref={guideRef} geometry={geometry}><lineBasicMaterial color="#77716a" transparent opacity={0} depthWrite={false}/></lineSegments>
+}
 
+// One complete 3D house, drawn first and then rendered in place.
 function Construction({ reducedMotion }) {
   const root = useRef()
-  const foundation = useRef()
-  const structure = useRef()
-  const bricks = useRef()
-  const scaffolding = useRef()
-  const interiors = useRef()
-  const villa = useRef()
-  const landscape = useRef()
   const elapsed = useRef(0)
+  const guides = useRef()
+  const records = useRef([])
+  const blend = useMemo(() => ({ value: 0 }), [])
+
+  useLayoutEffect(() => {
+    const meshes = []
+    root.current.updateMatrixWorld(true)
+    root.current.traverse(obj => { if (obj.isMesh) meshes.push(obj) })
+    const items = meshes.map(mesh => {
+      const material = mesh.material.clone()
+      const original = mesh.material
+      const center = mesh.getWorldPosition(new THREE.Vector3())
+      const glass = material.transparent
+      material.onBeforeCompile = shader => {
+        shader.uniforms.uSolid = blend
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uSolid;').replace('#include <dithering_fragment>', `
+          float luminance = dot(gl_FragColor.rgb, vec3(0.299,0.587,0.114));
+          vec2 p = gl_FragCoord.xy;
+          float grain = fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);
+          float hatch = smoothstep(0.15,0.75,sin((p.x+p.y)*0.82+grain*1.1));
+          float crossHatch = smoothstep(0.38,0.85,sin((p.x-p.y)*0.65+grain*0.8));
+          float darkness = clamp(1.0-luminance,0.26,0.95);
+          vec3 paper = vec3(0.955,0.95,0.935) - hatch*darkness*0.48 - crossHatch*darkness*0.29 - grain*0.065;
+          gl_FragColor.rgb = mix(paper,gl_FragColor.rgb,uSolid);
+          #include <dithering_fragment>
+        `)
+      }
+      material.customProgramCacheKey = () => 'zoe-graphite-transition-v2'
+      mesh.material = material
+      const geometry = new THREE.EdgesGeometry(mesh.geometry, 22)
+      const lineMaterial = new THREE.LineBasicMaterial({color: '#211f1c', transparent: true, opacity: 0.9, depthWrite: false})
+      const lines = new THREE.LineSegments(geometry, lineMaterial)
+      mesh.add(lines)
+      // A second, subtly displaced graphite stroke follows the same 3D edges.
+      const echoGeometry = geometry.clone()
+      const pos = echoGeometry.attributes.position
+      for (let i = 0; i < pos.count; i++) {
+        const jitter = Math.sin(i * 19.37) * 0.009
+        pos.setXYZ(i, pos.getX(i) + jitter, pos.getY(i) + Math.cos(i * 7.13) * 0.008, pos.getZ(i) + jitter)
+      }
+      pos.needsUpdate = true
+      const echoMaterial = new THREE.LineBasicMaterial({color: '#514c46', transparent: true, opacity: 0.65, depthWrite: false})
+      const echo = new THREE.LineSegments(echoGeometry, echoMaterial)
+      mesh.add(echo)
+      return {mesh, original, material, geometry, lineMaterial, lines, echo, echoGeometry, echoMaterial, center, glass, count: geometry.attributes.position.count}
+    }).sort((a,b) => a.center.y-b.center.y || a.center.x-b.center.x)
+    records.current = items
+    return () => {
+      items.forEach(({mesh,original,material,geometry,lineMaterial,lines,echo,echoGeometry,echoMaterial}) => {
+        mesh.remove(lines); mesh.remove(echo); echoGeometry.dispose(); echoMaterial.dispose(); mesh.material = original; material.dispose(); geometry.dispose(); lineMaterial.dispose()
+      })
+      records.current = []
+    }
+  }, [blend])
 
   useFrame((_, delta) => {
     if (!reducedMotion) elapsed.current += Math.min(delta, 0.1)
-    const duration = 47
-    const t = reducedMotion ? 15 : elapsed.current % duration
-    const progress = (a, b) => THREE.MathUtils.smoothstep(t, a, b)
-    const reset = 1 - progress(45.5, 47)
-
-    function reveal(ref, start, end) {
-      const p = progress(start, end) * reset
-      ref.current.visible = p > 0.001
-      ref.current.scale.set(Math.max(reset, 0.001), Math.max(p, 0.001), Math.max(reset, 0.001))
-    }
-
-    reveal(foundation, 0, 2)
-    reveal(structure, 2, 4)
-    reveal(bricks, 4, 8)
-    reveal(interiors, 8, 10)
-    reveal(villa, 10, 13)
-    reveal(landscape, 12, 14)
-    scaffolding.current.visible = t > 3 && t < 11
-    bricks.current.visible = t > 4 && t < 12
-
-    const explosion = progress(38, 41) * (1 - progress(42, 45))
-    foundation.current.position.set(0, -explosion * 0.15, 0)
-    structure.current.position.set(0, explosion * 0.9, 0)
-    interiors.current.position.set(-explosion * 1.6, explosion * 0.35, 0)
-    villa.current.position.set(explosion * 0.6, explosion * 3.2, 0)
-    landscape.current.position.set(explosion * 1.3, 0, explosion * 0.8)
-
-    root.current.rotation.y = reducedMotion ? 0.35 : elapsed.current * Math.PI * 2 / 12
+    const t = reducedMotion ? 24 : elapsed.current % 38
+    const smooth = (a,b) => THREE.MathUtils.smoothstep(t,a,b)
+    const solid = smooth(20,24)
+    const fade = 1-smooth(36,38)
+    blend.value = solid
+    if (guides.current) guides.current.material.opacity = 0.27 * smooth(0, 2) * (1-solid) * fade
+    const items = records.current
+    items.forEach((item,i) => {
+      const start = 0.2 + 5.5*i/Math.max(1,items.length-1)
+      const p = THREE.MathUtils.smoothstep(t,start,start+1.3)
+      item.mesh.visible = p > 0.001 && fade > 0.001
+      item.geometry.setDrawRange(0,Math.floor(item.count*p/2)*2)
+      item.lineMaterial.opacity = (1-0.82*solid)*fade
+      item.echoGeometry.setDrawRange(0,Math.floor(item.count*p/2)*2)
+      item.echoMaterial.opacity = 0.68*(1-solid)*fade
+      const fill = THREE.MathUtils.smoothstep(p,0.35,1)
+      item.material.transparent = item.glass || fade < 0.999 || fill < 0.999
+      item.material.opacity = (item.glass ? 0.35 : 1)*fade*fill
+    })
+    const sketchTurn = THREE.MathUtils.clamp((t - 8) / 12, 0, 1)
+    const solidTurn = THREE.MathUtils.clamp((t - 24) / 12, 0, 1)
+    root.current.rotation.y = 0.35 + (sketchTurn + solidTurn) * Math.PI * 2
   })
 
   return (
     <group ref={root}>
       <Site />
-      <group ref={foundation}><Foundation /></group>
-      <group ref={structure}><Structure /></group>
-      <group ref={bricks}><Brickwork /></group>
-      <group ref={scaffolding}><Scaffolding /></group>
-      <group ref={interiors}><Interiors /></group>
-      <group ref={villa}><Villa /></group>
-      <group ref={landscape}><Landscape /></group>
+      <Foundation />
+      <Structure />
+      <Interiors />
+      <Villa />
+      <Landscape />
+      <DraftGuides guideRef={guides} />
     </group>
   )
 }
@@ -836,13 +762,13 @@ export default function HouseConstruction() {
       <ambientLight intensity={0.8} />
 
       <hemisphereLight
-        args={['#e7efff', '#aa9478', 1.6]}
+        args={['#ffffff', '#b8b8b8', 1.1]}
       />
 
       <directionalLight
         position={[12, 18, 10]}
-        intensity={3.2}
-        color="#fff1dc"
+        intensity={2.4}
+        color="#f2f2f2"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
@@ -856,7 +782,7 @@ export default function HouseConstruction() {
       <directionalLight
         position={[-10, 8, -8]}
         intensity={1.2}
-        color="#dbe9ff"
+        color="#e8e8e8"
       />
 
       <Construction reducedMotion={reducedMotion} />
