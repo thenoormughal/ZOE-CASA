@@ -1,5 +1,4 @@
-
-import ArchitecturalRoom from '../components/ArchitecturalRoom'
+import HouseConstruction from '../components/HouseConstruction'
 import '../styles/imagine.css'
 
 export default function Imagine() {
@@ -16,12 +15,8 @@ export default function Imagine() {
         <h1 className="imagine-title">Imagine.</h1>
       </div>
 
-      <div
-        className="imagine-model"
-        role="img"
-        aria-label="Animated architectural model of a contemporary living room"
-      >
-        <ArchitecturalRoom />
+      <div className="imagine-model">
+        <HouseConstruction />
       </div>
 
       <div className="imagine-left">
@@ -30,8 +25,8 @@ export default function Imagine() {
       </div>
 
       <div className="imagine-right">
-        <span>FIG. 01 — THE LIVING SPACE</span>
-        <span>CONCEPT / FORM / DETAIL</span>
+        <span>FIG. 01 — FROM VISION TO REALITY</span>
+        <span>DESIGN / EXECUTION / DETAIL</span>
       </div>
 
       <a href="#explore" className="imagine-scroll">

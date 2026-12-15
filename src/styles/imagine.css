@@ -1,7 +1,7 @@
-
 .imagine-section {
   position: relative;
-  min-height: 100svh;
+  height: 100svh;
+  min-height: 650px;
   background: #f4f3ef;
   isolation: isolate;
   overflow: hidden;
@@ -9,7 +9,7 @@
 
 .imagine-meta {
   position: absolute;
-  top: 110px;
+  top: 100px;
   left: var(--page-padding);
   right: var(--page-padding);
   display: flex;
@@ -21,16 +21,16 @@
 
 .imagine-title-wrapper {
   position: absolute;
-  top: 17%;
+  top: 15%;
   left: 0;
   width: 100%;
   text-align: center;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
 }
 
 .imagine-title {
-  font-size: clamp(100px, 20vw, 300px);
+  font-size: clamp(100px, 18vw, 260px);
   line-height: 0.9;
   letter-spacing: -0.09em;
   font-weight: 500;
@@ -39,12 +39,30 @@
 
 .imagine-model {
   position: absolute;
-  top: 14%;
+  top: 34%;
   left: 50%;
   transform: translateX(-50%);
-  width: min(100%, 1100px);
-  height: 76%;
+  width: min(78%, 1050px);
+  height: 53%;
   z-index: 2;
+}
+
+.construction-experience {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.construction-animation {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
 }
 
 .imagine-grid {
@@ -65,7 +83,7 @@
 .imagine-left,
 .imagine-right {
   position: absolute;
-  bottom: 55px;
+  bottom: 45px;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -119,29 +137,33 @@
 }
 
 @media (max-width: 768px) {
+  .imagine-section {
+    min-height: 580px;
+  }
+
   .imagine-meta {
-    top: 90px;
+    top: 85px;
     font-size: 7px;
     letter-spacing: 0.1em;
   }
 
   .imagine-title-wrapper {
-    top: 23%;
+    top: 20%;
   }
 
   .imagine-title {
-    font-size: clamp(70px, 21vw, 160px);
+    font-size: clamp(70px, 21vw, 150px);
   }
 
   .imagine-model {
-    top: 23%;
-    height: 57%;
-    width: 100%;
+    top: 32%;
+    width: 94%;
+    height: 48%;
   }
 
   .imagine-left,
   .imagine-right {
-    bottom: 90px;
+    bottom: 75px;
     font-size: 7px;
     letter-spacing: 0.07em;
   }
@@ -150,30 +172,24 @@
     font-size: 7px;
   }
 }
-/* Hero composition correction */
 
-.imagine-section {
-  height: 100svh;
-  min-height: 650px;
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line {
+    animation: none;
+  }
 }
-
-.imagine-meta {
-  top: 100px;
-}
+/* Real-time 3D construction experience */
 
 .imagine-title-wrapper {
   top: 15%;
-}
-
-.imagine-title {
-  font-size: clamp(100px, 18vw, 260px);
+  z-index: 1;
 }
 
 .imagine-model {
   position: absolute;
   top: 18%;
   left: 50%;
-  width: min(90%, 1250px);
+  width: min(96%, 1450px);
   height: 77%;
   transform: translateX(-50%);
   z-index: 2;
@@ -190,36 +206,14 @@
   height: 100% !important;
 }
 
-.imagine-left,
-.imagine-right {
-  bottom: 45px;
-}
-
 @media (max-width: 768px) {
-  .imagine-section {
-    min-height: 580px;
-  }
-
-  .imagine-meta {
-    top: 85px;
-  }
-
   .imagine-title-wrapper {
     top: 20%;
   }
 
-  .imagine-title {
-    font-size: clamp(70px, 21vw, 150px);
-  }
-
   .imagine-model {
-    top: 22%;
+    top: 24%;
     width: 100%;
-    height: 63%;
-  }
-
-  .imagine-left,
-  .imagine-right {
-    bottom: 75px;
+    height: 62%;
   }
 }
