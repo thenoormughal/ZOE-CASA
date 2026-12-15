@@ -733,3 +733,41 @@ body:has(.project-gallery[open]) {
     transform: translateY(var(--portal-offset, 0px));
   }
 }
+
+/* ========================================
+   ARCHITECTURAL PROJECT COVERS
+======================================== */
+
+.has-project-cover .portal-door {
+  background: #eee5d4;
+  border: 0;
+  transform: rotateY(0deg);
+  overflow: hidden;
+  padding: 0;
+}
+
+.portal-cover-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.has-project-cover .portal-frame {
+  background: #eee5d4;
+}
+
+.has-project-cover:hover .portal-door,
+.has-project-cover:focus-visible .portal-door {
+  transform: rotateY(-110deg);
+}
+
+@media (hover: none) {
+  .has-project-cover .portal-door {
+    transform: rotateY(0deg);
+  }
+}
+
