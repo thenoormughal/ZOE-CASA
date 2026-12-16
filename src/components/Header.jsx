@@ -1,16 +1,25 @@
 
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowUpRight, X } from 'lucide-react'
 
 const navigation = [
-  { number: '01', title: 'Imagine.', id: 'imagine' },
-  { number: '02', title: 'Explore.', id: 'explore' },
-  { number: '03', title: 'Feel.', id: 'feel' },
-  { number: '04', title: 'Create.', id: 'create' },
+  { title: 'Home', to: '/#imagine' },
+  { title: 'Services', to: '/#services' },
+  { title: 'Projects', to: '/#explore' },
+  { title: 'BTS', to: '/bts' },
+  { title: 'About', to: '/about' },
+]
+
+const fullNavigation = [
+  ...navigation,
+  { title: 'Feel', to: '/#feel' },
+  { title: "Let's Talk", to: '/#create' },
 ]
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
 
   useEffect(() => {
     const handleEscape = (event) => {
@@ -24,56 +33,105 @@ export default function Header() {
     }
   }, [])
 
-  const navigateTo = (event, id) => {
-    event.preventDefault()
+  const handleNavigation = (to) => {
     setMenuOpen(false)
 
-    document.getElementById(id)?.scrollIntoView({
-      behavior: window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches ? 'auto' : 'smooth',
-    })
+    if (to === location.pathname + location.hash) {
+      const id = to.split('#')[1]
+
+      if (id) {
+        requestAnimationFrame(() => {
+          document.getElementById(id)?.scrollIntoView({
+            behavior: window.matchMedia(
+              '(prefers-reduced-motion: reduce)'
+            ).matches ? 'auto' : 'smooth',
+          })
+        })
+      }
+    }
+  }
+
+  const isActive = (to) => {
+    if (to === '/#imagine') {
+      return location.pathname === '/' &&
+        (!location.hash || location.hash === '#imagine')
+    }
+
+    if (to === '/#explore' &&
+        location.pathname.startsWith('/projects/')) {
+      return true
+    }
+
+    return to === location.pathname + location.hash
   }
 
   return (
     <>
       <header className="site-header">
-        <a
-          href="#imagine"
+        <Link
+          to="/#imagine"
           className="header-logo"
-          onClick={(event) => navigateTo(event, 'imagine')}
+          onClick={() => handleNavigation('/#imagine')}
         >
           zoe casa.
-        </a>
+        </Link>
 
-        <span className="header-studio">
-          Independent Interior Design Studio
-        </span>
-
-        <button
-          className="menu-trigger"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-controls="site-navigation"
+        <nav
+          className="header-desktop-nav"
+          aria-label="Desktop navigation"
         >
-          {menuOpen ? 'Close' : 'Menu'}
+          {navigation.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={isActive(item.to) ? 'active' : ''}
+              aria-current={isActive(item.to) ? 'page' : undefined}
+              onClick={() => handleNavigation(item.to)}
+            >
+              {item.title}
+            </Link>
+          ))}
+        </nav>
 
-          {menuOpen ? (
-            <X size={20} />
-          ) : (
-            <span className="menu-lines">
-              <span />
-              <span />
+        <div className="header-actions">
+          <Link
+            to="/#create"
+            className="header-contact"
+            onClick={() => handleNavigation('/#create')}
+          >
+            Let's Talk
+            <ArrowUpRight size={15} />
+          </Link>
+
+          <button
+            type="button"
+            className="menu-trigger"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="site-navigation"
+          >
+            <span className="menu-trigger-label">
+              {menuOpen ? 'Close' : 'Menu'}
             </span>
-          )}
-        </button>
+
+            {menuOpen ? (
+              <X size={22} />
+            ) : (
+              <span className="menu-lines">
+                <span />
+                <span />
+              </span>
+            )}
+          </button>
+        </div>
       </header>
 
       <nav
         id="site-navigation"
         className={`navigation-overlay ${menuOpen ? 'is-open' : ''}`}
-        aria-label="Main navigation"
+        aria-label="Full navigation"
         inert={!menuOpen}
+        data-lenis-prevent
       >
         <div className="navigation-content">
           <span className="navigation-label">
@@ -81,21 +139,21 @@ export default function Header() {
           </span>
 
           <div className="navigation-links">
-            {navigation.map((item, index) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
+            {fullNavigation.map((item, index) => (
+              <Link
+                key={item.to}
+                to={item.to}
                 style={{ '--item-index': index }}
-                onClick={(event) => navigateTo(event, item.id)}
+                onClick={() => handleNavigation(item.to)}
               >
                 <span className="navigation-number">
-                  {item.number}
+                  {String(index + 1).padStart(2, '0')}
                 </span>
 
-                <span>{item.title}</span>
+                <span>{item.title}.</span>
 
                 <ArrowUpRight className="navigation-arrow" />
-              </a>
+              </Link>
             ))}
           </div>
 

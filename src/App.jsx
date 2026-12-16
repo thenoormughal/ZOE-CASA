@@ -1,3 +1,4 @@
+
 import { useEffect } from 'react'
 import {
   BrowserRouter,
@@ -15,17 +16,41 @@ import Imagine from './sections/Imagine'
 import Explore from './sections/Explore'
 import Feel from './sections/Feel'
 import Create from './sections/Create'
+import Services from './sections/Services'
+
 import Preloader from './components/Preloader'
 import Header from './components/Header'
-import ProjectPage from './pages/ProjectPage'
 import Footer from './components/Footer'
-import Services from './sections/Services';
+
+import ProjectPage from './pages/ProjectPage'
+import BTSPage from './pages/BTSPage'
+import AboutPage from './pages/AboutPage'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function Home() {
-  const { hash } = useLocation()
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
 
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (hash) {
+        document
+          .getElementById(hash.slice(1))
+          ?.scrollIntoView({ behavior: 'auto' })
+      } else {
+        window.scrollTo(0, 0)
+      }
+
+      ScrollTrigger.refresh()
+    })
+
+    return () => cancelAnimationFrame(frame)
+  }, [pathname, hash])
+
+  return null
+}
+
+function Home() {
   useEffect(() => {
     if (
       window.matchMedia(
@@ -54,22 +79,6 @@ function Home() {
     }
   }, [])
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      if (hash) {
-        document
-          .getElementById(hash.slice(1))
-          ?.scrollIntoView()
-      } else {
-        window.scrollTo(0, 0)
-      }
-
-      ScrollTrigger.refresh()
-    })
-
-    return () => cancelAnimationFrame(frame)
-  }, [hash])
-
   return (
     <>
       <Preloader />
@@ -88,9 +97,23 @@ function Home() {
   )
 }
 
+function StandaloneLayout({ children }) {
+  return (
+    <>
+      <Header />
+      <main className="standalone-page">
+        {children}
+      </main>
+      <Footer />
+    </>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollManager />
+
       <Routes>
         <Route path="/" element={<Home />} />
 
@@ -106,6 +129,24 @@ export default function App() {
               to="/projects/funation-esac"
               replace
             />
+          }
+        />
+
+        <Route
+          path="/bts"
+          element={
+            <StandaloneLayout>
+              <BTSPage />
+            </StandaloneLayout>
+          }
+        />
+
+        <Route
+          path="/about"
+          element={
+            <StandaloneLayout>
+              <AboutPage />
+            </StandaloneLayout>
           }
         />
 
