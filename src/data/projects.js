@@ -26,3 +26,12 @@ Object.assign(projects.find(p => p.slug === 'emaar-apartment'), {
  workspace: emaarAsset('workspace'),
  materials: [['mirror','Sculptural forms'],['pendant','Layered lighting'],['desk','Texture and composition']].map(([name,label])=>({image:emaarAsset(name),name:label}))
 })
+
+const hussaynAsset = name => `${import.meta.env.BASE_URL}assets/projects/hussayn-residence/${name}.webp`
+Object.assign(projects.find(p => p.slug === 'hussayn-residence'), {
+ location: 'Karachi, Pakistan', scope: 'Design Consultancy, Interior Design & Site Execution', status: 'In Progress',
+ description: 'Layered lighting, sculptural forms and a restrained palette shape the proposed interiors, with shared spaces and private retreats connected through thoughtful spatial planning.',
+ blueprint: hussaynAsset('blueprint'),
+ images: ['hero', ...Array.from({length:30},(_,i)=>`design-${String(i+1).padStart(2,'0')}`)].map(hussaynAsset),
+ bts: Array.from({length:6},(_,i)=>({type:'image',src:hussaynAsset(`site-${i+1}`),alt:'Site progress'}))
+})
